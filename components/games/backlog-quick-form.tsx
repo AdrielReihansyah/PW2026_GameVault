@@ -1,3 +1,4 @@
+// Form cepat progres game
 "use client";
 
 import { useState } from "react";
@@ -26,11 +27,15 @@ export function BacklogQuickForm({
   initialEntry,
 }: BacklogQuickFormProps) {
   const router = useRouter();
-  const [wishlisted, setWishlisted] = useState(initialEntry?.wishlisted ?? true);
-  const [status, setStatus] = useState<PlayStatusType>(
-    initialEntry?.status ?? "BELUM_DIMAINKAN"
+  const [wishlisted, setWishlisted] = useState(
+    initialEntry?.wishlisted ?? true,
   );
-  const [hoursPlayed, setHoursPlayed] = useState(initialEntry?.hoursPlayed ?? 0);
+  const [status, setStatus] = useState<PlayStatusType>(
+    initialEntry?.status ?? "BELUM_DIMAINKAN",
+  );
+  const [hoursPlayed, setHoursPlayed] = useState(
+    initialEntry?.hoursPlayed ?? 0,
+  );
   const [notes, setNotes] = useState(initialEntry?.notes ?? "");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -39,10 +44,12 @@ export function BacklogQuickForm({
   if (!isAuthenticated) {
     return (
       <div className="rounded-xl border border-line bg-surface p-5">
-        <h3 className="font-serif text-lg font-medium text-ink">Simpan ke Backlog & Wishlist</h3>
+        <h3 className="font-serif text-lg font-medium text-ink">
+          Simpan ke Backlog & Wishlist
+        </h3>
         <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
-          Masuk ke akunmu untuk menandai wishlist, memperbarui status tamat, dan mencatat durasi
-          bermain pada game ini.
+          Masuk ke akunmu untuk menandai wishlist, memperbarui status tamat, dan
+          mencatat durasi bermain pada game ini.
         </p>
         <Link
           href={ROUTES.login}
@@ -88,9 +95,14 @@ export function BacklogQuickForm({
   }
 
   return (
-    <form onSubmit={handleSave} className="rounded-xl border border-line bg-surface p-5">
+    <form
+      onSubmit={handleSave}
+      className="rounded-xl border border-line bg-surface p-5"
+    >
       <div className="flex items-center justify-between">
-        <h3 className="font-serif text-lg font-medium text-ink">Log Bermain Saya</h3>
+        <h3 className="font-serif text-lg font-medium text-ink">
+          Log Bermain Saya
+        </h3>
         <Bookmark
           className={`h-4 w-4 stroke-[1.5] ${wishlisted ? "fill-accent text-accent" : "text-ink-muted"}`}
         />
@@ -98,7 +110,10 @@ export function BacklogQuickForm({
 
       <div className="mt-4 space-y-3.5">
         <div>
-          <label className="block text-xs text-ink-secondary" htmlFor="play-status">
+          <label
+            className="block text-xs text-ink-secondary"
+            htmlFor="play-status"
+          >
             Status bermain
           </label>
           <select
@@ -115,7 +130,10 @@ export function BacklogQuickForm({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-ink-secondary" htmlFor="hours-played">
+            <label
+              className="block text-xs text-ink-secondary"
+              htmlFor="hours-played"
+            >
               Jam bermain
             </label>
             <input
@@ -143,7 +161,10 @@ export function BacklogQuickForm({
         </div>
 
         <div>
-          <label className="block text-xs text-ink-secondary" htmlFor="backlog-notes">
+          <label
+            className="block text-xs text-ink-secondary"
+            htmlFor="backlog-notes"
+          >
             Catatan singkat
           </label>
           <input
@@ -166,7 +187,11 @@ export function BacklogQuickForm({
       )}
 
       <Button type="submit" size="md" className="mt-4 w-full" disabled={saving}>
-        {saving ? "Menyimpan..." : initialEntry ? "Perbarui progres" : "Simpan ke backlog"}
+        {saving
+          ? "Menyimpan..."
+          : initialEntry
+            ? "Perbarui progres"
+            : "Simpan ke backlog"}
       </Button>
     </form>
   );
