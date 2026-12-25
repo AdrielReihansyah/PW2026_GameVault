@@ -1,3 +1,4 @@
+// Proteksi kepemilikan ABAC
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { apiError, apiSuccess, parseJsonBody } from "@/lib/api-response";
@@ -24,7 +25,10 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     }
 
     // ABAC check (Bagian 9): Cegah BOLA/IDOR dengan memastikan kepemilikan resource
-    if (existing.userId !== authResult.user.id && authResult.user.role !== "admin") {
+    if (
+      existing.userId !== authResult.user.id &&
+      authResult.user.role !== "admin"
+    ) {
       return apiError("Anda tidak memiliki akses ke item backlog ini", {
         status: 403,
         traceId: authResult.traceId,
@@ -34,11 +38,16 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     const validated = validateBacklogPayload({
       gameId: existing.gameId,
       wishlisted:
-        parsed.data.wishlisted !== undefined ? parsed.data.wishlisted : existing.wishlisted,
+        parsed.data.wishlisted !== undefined
+          ? parsed.data.wishlisted
+          : existing.wishlisted,
       status: parsed.data.status ?? existing.status,
       hoursPlayed:
-        parsed.data.hoursPlayed !== undefined ? parsed.data.hoursPlayed : existing.hoursPlayed,
-      notes: parsed.data.notes !== undefined ? parsed.data.notes : existing.notes,
+        parsed.data.hoursPlayed !== undefined
+          ? parsed.data.hoursPlayed
+          : existing.hoursPlayed,
+      notes:
+        parsed.data.notes !== undefined ? parsed.data.notes : existing.notes,
     });
 
     if (!validated.data) {
@@ -85,7 +94,10 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
       });
     }
 
-    if (existing.userId !== authResult.user.id && authResult.user.role !== "admin") {
+    if (
+      existing.userId !== authResult.user.id &&
+      authResult.user.role !== "admin"
+    ) {
       return apiError("Anda tidak berhak menghapus backlog pengguna lain", {
         status: 403,
         traceId: authResult.traceId,
@@ -95,7 +107,7 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
     await prisma.backlog.delete({ where: { id } });
     return apiSuccess(
       { deletedId: id },
-      { message: "Game dihapus dari backlog", traceId: authResult.traceId }
+      { message: "Game dihapus dari backlog", traceId: authResult.traceId },
     );
   } catch {
     return apiError("Gagal menghapus item backlog", {
