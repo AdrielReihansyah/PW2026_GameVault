@@ -1,3 +1,4 @@
+// Katalog interaktif live search
 "use client";
 
 import { useMemo, useState } from "react";
