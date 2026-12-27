@@ -1,5 +1,3 @@
-// Ringkasan progres backlog
-// Konfirmasi hapus item wishlist
 "use client";
 
 import { useState } from "react";
@@ -10,11 +8,7 @@ import { ROUTES } from "@/lib/routes";
 import { cn, formatPlayStatus } from "@/lib/utils";
 import type { BacklogDto, PlayStatusType } from "@/types/gamevault";
 
-export function BacklogBoardClient({
-  initialItems,
-}: {
-  initialItems: BacklogDto[];
-}) {
+export function BacklogBoardClient({ initialItems }: { initialItems: BacklogDto[] }) {
   const router = useRouter();
   const [tab, setTab] = useState<"ALL" | "WISHLIST" | PlayStatusType>("ALL");
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -27,11 +21,7 @@ export function BacklogBoardClient({
 
   async function updateEntry(
     id: string,
-    patch: Partial<{
-      status: PlayStatusType;
-      wishlisted: boolean;
-      hoursPlayed: number;
-    }>,
+    patch: Partial<{ status: PlayStatusType; wishlisted: boolean; hoursPlayed: number }>
   ) {
     setBusyId(id);
     try {
@@ -49,10 +39,7 @@ export function BacklogBoardClient({
   }
 
   async function removeEntry(id: string, title: string) {
-    if (
-      !window.confirm(`Hapus "${title}" dari backlog dan wishlist pribadimu?`)
-    )
-      return;
+    if (!window.confirm(`Hapus "${title}" dari backlog dan wishlist pribadimu?`)) return;
     setBusyId(id);
     try {
       const res = await fetch(ROUTES.api.backlogById(id), { method: "DELETE" });
@@ -73,23 +60,11 @@ export function BacklogBoardClient({
     hours: initialItems.reduce((sum, i) => sum + i.hoursPlayed, 0),
   };
 
-  const tabs: Array<{
-    key: "ALL" | "WISHLIST" | PlayStatusType;
-    label: string;
-    count: number;
-  }> = [
+  const tabs: Array<{ key: "ALL" | "WISHLIST" | PlayStatusType; label: string; count: number }> = [
     { key: "ALL", label: "Semua koleksi", count: counts.all },
     { key: "WISHLIST", label: "Wishlist", count: counts.wishlist },
-    {
-      key: "SEDANG_DIMAINKAN",
-      label: "Sedang dimainkan",
-      count: counts.playing,
-    },
-    {
-      key: "BELUM_DIMAINKAN",
-      label: "Belum dimainkan",
-      count: counts.unplayed,
-    },
+    { key: "SEDANG_DIMAINKAN", label: "Sedang dimainkan", count: counts.playing },
+    { key: "BELUM_DIMAINKAN", label: "Belum dimainkan", count: counts.unplayed },
     { key: "TAMAT", label: "Tamat", count: counts.completed },
   ];
 
@@ -132,11 +107,10 @@ export function BacklogBoardClient({
               "rounded-lg px-3.5 py-1.5 text-xs transition-colors cursor-pointer",
               tab === t.key
                 ? "bg-ink text-canvas font-medium"
-                : "border border-line bg-surface text-ink-secondary hover:text-ink",
+                : "border border-line bg-surface text-ink-secondary hover:text-ink"
             )}
           >
-            {t.label}{" "}
-            <span className="ml-1 font-mono tabular-nums">({t.count})</span>
+            {t.label} <span className="ml-1 font-mono tabular-nums">({t.count})</span>
           </button>
         ))}
       </div>
@@ -147,8 +121,7 @@ export function BacklogBoardClient({
             Belum ada game pada kategori ini
           </h3>
           <p className="mt-1.5 text-sm text-ink-secondary">
-            Buka katalog game dan tambahkan judul yang sedang kamu incar atau
-            mainkan.
+            Buka katalog game dan tambahkan judul yang sedang kamu incar atau mainkan.
           </p>
           <Link
             href={ROUTES.games}
@@ -223,7 +196,7 @@ export function BacklogBoardClient({
                         ? "bg-status-done"
                         : entry.status === "SEDANG_DIMAINKAN"
                           ? "bg-status-playing"
-                          : "bg-status-queue",
+                          : "bg-status-queue"
                     )}
                   />
                   <select
@@ -231,18 +204,12 @@ export function BacklogBoardClient({
                     disabled={busyId === entry.id}
                     value={entry.status}
                     onChange={(e) =>
-                      updateEntry(entry.id, {
-                        status: e.target.value as PlayStatusType,
-                      })
+                      updateEntry(entry.id, { status: e.target.value as PlayStatusType })
                     }
                     className="h-8 rounded-md border border-line-strong bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
                   >
-                    <option value="BELUM_DIMAINKAN">
-                      {formatPlayStatus("BELUM_DIMAINKAN")}
-                    </option>
-                    <option value="SEDANG_DIMAINKAN">
-                      {formatPlayStatus("SEDANG_DIMAINKAN")}
-                    </option>
+                    <option value="BELUM_DIMAINKAN">{formatPlayStatus("BELUM_DIMAINKAN")}</option>
+                    <option value="SEDANG_DIMAINKAN">{formatPlayStatus("SEDANG_DIMAINKAN")}</option>
                     <option value="TAMAT">{formatPlayStatus("TAMAT")}</option>
                   </select>
                 </div>
