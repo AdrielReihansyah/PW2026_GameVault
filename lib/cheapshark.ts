@@ -31,6 +31,11 @@ const FALLBACK_STORE_NAMES: Record<string, string> = {
   "27": "Gamesplanet",
 };
 
+const CHEAPSHARK_HEADERS = {
+  "User-Agent": "GameVault-PW2026/1.0 (https://github.com/AdrielReihansyah/PW2026_GameVault)",
+  Accept: "application/json",
+};
+
 function getBaseUrl(): string {
   return process.env.CHEAPSHARK_API_URL || "https://www.cheapshark.com/api/1.0";
 }
@@ -39,6 +44,7 @@ async function fetchStoreMap(): Promise<Map<string, string>> {
   const map = new Map<string, string>(Object.entries(FALLBACK_STORE_NAMES));
   try {
     const res = await fetch(`${getBaseUrl()}/stores`, {
+      headers: CHEAPSHARK_HEADERS,
       next: { revalidate: 86400 },
       signal: AbortSignal.timeout(4000),
     });
@@ -71,6 +77,7 @@ export async function getCheapSharkDealsForTitle(
       fetch(
         `${getBaseUrl()}/deals?title=${encodeURIComponent(cleanQuery)}&pageSize=${limit}&sortBy=Price`,
         {
+          headers: CHEAPSHARK_HEADERS,
           next: { revalidate: 1800 },
           signal: AbortSignal.timeout(5000),
         }
@@ -110,6 +117,7 @@ export async function getTopCheapSharkDeals(limit = 4): Promise<CheapSharkDealDt
     const [storeMap, dealsRes] = await Promise.all([
       fetchStoreMap(),
       fetch(`${getBaseUrl()}/deals?pageSize=${limit}&sortBy=Deal%20Rating&onSale=1`, {
+        headers: CHEAPSHARK_HEADERS,
         next: { revalidate: 1800 },
         signal: AbortSignal.timeout(4500),
       }),
